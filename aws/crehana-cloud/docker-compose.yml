@@ -1,0 +1,37 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: crehana
+      POSTGRES_USER: crehana
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-crehana_local_only}
+    volumes: ["pgdata:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U crehana -d crehana"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+  api:
+    build: .
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8080"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://crehana:${POSTGRES_PASSWORD:-crehana_local_only}@db:5432/crehana
+      UPLOAD_DIR: /data/uploads
+    ports: ["8080:8080"]
+    volumes: ["uploads:/data/uploads"]
+    depends_on:
+      db: {condition: service_healthy}
+  worker:
+    build: .
+    command: ["python", "-m", "app.worker"]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://crehana:${POSTGRES_PASSWORD:-crehana_local_only}@db:5432/crehana
+      UPLOAD_DIR: /data/uploads
+    volumes: ["uploads:/data/uploads"]
+    depends_on:
+      db: {condition: service_healthy}
+volumes:
+  pgdata:
+  uploads:

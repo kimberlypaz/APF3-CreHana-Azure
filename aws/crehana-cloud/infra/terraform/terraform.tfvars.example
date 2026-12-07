@@ -1,0 +1,4 @@
+region = "us-east-1"
+project_name = "crehana-media-demo"
+ssh_cidr = "REEMPLAZA_POR_TU_IP_PUBLICA/32"
+key_pair_name = ""
