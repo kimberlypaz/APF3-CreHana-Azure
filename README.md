@@ -13,6 +13,16 @@ El flujo de procesamiento es el siguiente:
 5. Se generan dos versiones del video (360p y 720p) y una miniatura.
 6. Los archivos resultantes se almacenan en Blob Storage.
 
+### Formato del mensaje de cola
+
+La cola `cola-transcodificacion` espera un mensaje JSON con la clave `blob_name`. Su valor debe coincidir con el nombre de un blob en `videos-originales`:
+
+```json
+{"blob_name": "clase.mp4"}
+```
+
+Al terminar, la función guarda `video-360p.mp4` y `video-720p.mp4` en `videos-procesados`, y `video-thumbnail.jpg` en `miniaturas`. Esos nombres son fijos y se suben con reemplazo habilitado.
+
 ### 3. Servicios y tecnologías utilizadas
 
 - Microsoft Azure Functions
