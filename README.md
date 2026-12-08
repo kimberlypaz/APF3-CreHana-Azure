@@ -1,8 +1,4 @@
-# APF3 – Crehana en la nube
-
-## Procesamiento de video con Azure Blob Storage y Azure Functions
-
-### 1. Descripción del proyecto
+### 1.Proyecto
 
 Este proyecto implementa un prototipo de procesamiento automatizado de videos utilizando servicios cloud de Microsoft Azure. La solución emplea Azure Blob Storage para almacenar archivos multimedia, Azure Queue Storage para gestionar trabajos pendientes y Azure Functions para ejecutar el procesamiento mediante FFmpeg.
 
