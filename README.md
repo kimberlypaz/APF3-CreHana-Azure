@@ -1,6 +1,6 @@
 ### 1.Proyecto
 
-Este proyecto implementa un prototipo de procesamiento automatizado de videos utilizando servicios cloud de Microsoft Azure. La solución emplea Azure Blob Storage para almacenar archivos multimedia, Azure Queue Storage para gestionar trabajos pendientes y Azure Functions para ejecutar el procesamiento mediante FFmpeg.
+Este repositorio contiene prototipos académicos de procesamiento automatizado de videos en la nube. La implementación con Microsoft Azure está en la raíz y utiliza Azure Blob Storage, Azure Queue Storage y Azure Functions para ejecutar el procesamiento mediante FFmpeg. También se incluye una implementación independiente en AWS, documentada en [aws/crehana-cloud](aws/crehana-cloud/README.md).
 
 ### 2. Arquitectura de la solución
 
@@ -26,12 +26,13 @@ El flujo de procesamiento es el siguiente:
 
 ```text
 APF3-CreHana-Azure/
-├── function_app.py
+├── aws/crehana-cloud/       # Implementación FastAPI, worker y Terraform para AWS
+├── function_app.py          # Azure Function con Queue Trigger
 ├── host.json
 ├── requirements.txt
 ├── .gitignore
 ├── README.md
-└── Informe_APF3_CreHana_Azure_COMPLETADO.docx
+└── Informe_APF3_CreHana_Azure_FINAL_ENTREGA.docx
 ```
 
 ### 5. Dependencias
@@ -65,4 +66,4 @@ El proyecto corresponde a un prototipo académico de procesamiento multimedia en
 
 ### 9. Documentación
 
-El informe técnico del proyecto se encuentra disponible en el repositorio en formato Word.
+El informe técnico de la implementación Azure está disponible en [formato Word](Informe_APF3_CreHana_Azure_FINAL_ENTREGA.docx). La arquitectura y las instrucciones de la implementación AWS están en [aws/crehana-cloud/README.md](aws/crehana-cloud/README.md).
