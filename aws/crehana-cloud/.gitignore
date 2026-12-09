@@ -12,3 +12,15 @@ terraform.tfvars
 *.tfplan
 plan.log
 terraform.tfstate.backup
+# Terraform: archivos locales y sensibles
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform/
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
