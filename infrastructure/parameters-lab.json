@@ -1,0 +1,25 @@
+
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "northcentralus"
+    },
+    "prefix": {
+      "value": "apf3lab"
+    },
+    "functionRuntime": {
+      "value": "python"
+    },
+    "functionRuntimeVersion": {
+      "value": "3.12"
+    },
+    "instanceMemoryMB": {
+      "value": 2048
+    },
+    "maximumInstanceCount": {
+      "value": 3
+    }
+  }
+}
